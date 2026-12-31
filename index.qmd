@@ -44,7 +44,9 @@ execute:
 ```{python}
 #| echo: false
 #| output: asis
-# Page setup only: load plotly.js once instead of once per chart
+# Page setup only: load plotly.js once instead of once per chart, and leave out the old
+# MathJax 2 that Plotly adds to every chart (it conflicts with the MathJax 3 of this page)
+import re
 import plotly.io as pio
 from plotly.io._base_renderers import HtmlRenderer
 from plotly.offline import get_plotlyjs_version
@@ -52,6 +54,13 @@ from plotly.offline import get_plotlyjs_version
 class PageRenderer(HtmlRenderer):
     def __init__(self):
         super().__init__(connected=False, include_plotlyjs=False)
+
+    def to_mimebundle(self, fig_dict):
+        bundle = super().to_mimebundle(fig_dict)
+        bundle['text/html'] = re.sub(
+            r'<script[^>]*mathjax/2[^>]*></script>\s*(<script[^>]*>\s*if \(window\.MathJax.*?</script>)?',
+            '', bundle['text/html'], flags=re.S)
+        return bundle
 
 pio.renderers['course_page'] = PageRenderer()
 pio.renderers.default = 'course_page'
