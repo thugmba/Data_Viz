@@ -1,0 +1,4 @@
+name: ""
+# index.html (rendered from index.qmd) is the course page
+exclude:
+  - index.md

@@ -1,0 +1,22 @@
+# Windows download markers and local settings
+*Zone.Identifier
+.claude/settings.local.json
+__pycache__/
+.venv/
+
+# Quarto output (GitHub Actions renders the page)
+/index.html
+/index_files/
+/.quarto/
+/_site/
+
+# Files that the example code creates when index.qmd is rendered
+/*.png
+/FinalProject_Outputs/
+/M4L01_Interactive_Sales.html
+/Executive_Dashboard_Dec2024.html
+/responsive_dashboard.html
+
+# Earlier syllabi (kept on this computer only)
+/syllabus/1142_data_viz_syllabus.pdf
+/syllabus/Syllalbus_Data_Visualization_Analysis_Python.docx

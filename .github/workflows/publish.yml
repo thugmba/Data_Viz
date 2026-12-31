@@ -1,0 +1,64 @@
+# Renders index.qmd with Quarto and publishes the course page to GitHub Pages.
+# One-time setup: repository Settings > Pages > Source: "GitHub Actions"
+name: Publish course page
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.qmd
+      - requirements.txt
+      - "*.csv"
+      - "*.xlsx"
+      - .github/workflows/publish.yml
+  workflow_dispatch:   # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.9.37
+
+      # Stops here if any code example fails, so the old page stays online
+      - run: quarto render index.qmd --no-execute-daemon
+
+      # Publish only the page and the data files that students download
+      - run: |
+          mkdir _site
+          cp index.html sales_report.csv Q4_Report.xlsx Annual_Report.xlsx _site/
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
