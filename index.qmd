@@ -5,9 +5,12 @@ format:
   html:
     embed-resources: true
     toc: true
+    toc-depth: 3
     number-sections: false
     mermaid:
       theme: default
+filters:
+  - numbering.lua
 jupyter: python3
 execute:
   echo: true
@@ -51,16 +54,18 @@ The course provides hands-on training in visual data analysis for business intel
 - Data preparation and cleaning to ensure analysis accuracy
 - Interactive dashboards and presentation-ready visualizations
 
-## How to Practice
+# How to Practice
 
 All exercises are done as Python scripts (`.py` files) in **Google Antigravity IDE**. You need to install Python and Antigravity IDE separately; Session 1.1 explains each step.
+
+## Run the Examples
 
 1. Open your `DataViz_Course` folder in Antigravity IDE.
 2. Create a new `.py` file and type the example code.
 3. Run the file from the terminal with `python filename.py` (`python3 filename.py` on macOS).
 4. Complete the Student Task, and then answer the Evaluation Questions.
 
-Examples within a section build on each other. If you see an error such as `NameError: name 'pd' is not defined`, add the import lines and the data from the earlier examples to the top of your file.
+Examples within a session build on each other. If you see an error such as `NameError: name 'pd' is not defined`, add the import lines and the data from the earlier examples to the top of your file.
 
 ## Data Files
 
