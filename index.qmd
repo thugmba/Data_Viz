@@ -13,6 +13,23 @@ format:
     number-sections: false
     mermaid:
       theme: default
+    include-in-header:
+      text: |
+        <style>
+        /* Keep wide charts inside the text column, so they do not cover the contents list */
+        main img { max-width: 100% !important; height: auto !important; }
+        </style>
+        <script>
+        // Plotly tables use class names such as "column-block". Quarto mistakes them for wide
+        // page content and folds the contents list into a button. Ignore them in that check.
+        document.addEventListener("DOMContentLoaded", () => {
+          const find = document.body.querySelectorAll.bind(document.body);
+          document.body.querySelectorAll = (selector) =>
+            selector.includes("column-") && selector.includes("margin-ref")
+              ? [...find(selector)].filter((el) => !(el instanceof SVGElement))
+              : find(selector);
+        }, true);
+        </script>
 filters:
   - numbering.lua
 jupyter: python3
