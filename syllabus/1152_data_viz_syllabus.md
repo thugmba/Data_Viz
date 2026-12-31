@@ -2,7 +2,11 @@
 
 ## Course Description
 
-The ability to turn raw data into clear visual insights is a key advantage in today's data-driven business environment. This course provides hands-on training in visual data analysis for business intelligence, market research, customer analytics, and strategic decision-making. Using Python as the primary tool, students work through step-by-step tutorials with business datasets, moving from data preparation to static, statistical, and interactive charts. Topics include data cleaning, visualization principles, exploratory data analysis, business charts, correlation heatmaps, and interactive dashboards. By completing a final project, students learn to present data-driven recommendations to stakeholders. No prior programming experience is required.
+Which product earns the most money? Which customers are happy, and which ones may leave? The answers are often in the data, but they are hard to see in a table with thousands of rows. A good chart can show them in seconds.
+
+In this course, you will learn to turn business data into charts that people understand and use. You will work with sales, customer, and marketing data, and you will use Python, a free tool that many companies use for data analysis. You will start with simple charts, and then build interactive dashboards that managers can click and explore. In the final project, you will study a business problem, tell the story behind the data, and recommend what the company should do next.
+
+**You do not need any programming experience.** We start from zero and learn step by step, with example code and hands-on practice in every class.
 
 ## Prerequisites
 

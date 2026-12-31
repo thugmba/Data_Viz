@@ -76,6 +76,8 @@ Before creating any chart, you need a working Python environment and clean, well
 
 ## Section 1: Introduction to Python and Antigravity IDE Setup
 
+**Lecture slides:** [Open the Session 1.1 slide deck](slides/session_1_1_lecture.html){target="_blank"}
+
 ### Objective
 
 - Understand the role of Python in data visualization and business analytics
