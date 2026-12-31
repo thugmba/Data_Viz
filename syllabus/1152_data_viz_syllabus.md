@@ -21,7 +21,7 @@ All software is free to download. Install both items; the IDE does not replace t
 
 - **Google Antigravity IDE** (coding tool): [https://antigravity.google/download](https://antigravity.google/download). On the download page, find **Antigravity IDE**, select the **Standalone IDE** tab, and choose the installer for your computer (Windows or macOS).
 - **Python** (3.10 or higher): [https://www.python.org/downloads/](https://www.python.org/downloads/). On Windows, select **Add python.exe to PATH** during installation.
-- **Python packages**: pandas, matplotlib, seaborn, plotly, openpyxl, scipy, and statsmodels. Installation is covered in Session 1.
+- **Python packages**: pandas, matplotlib, seaborn, plotly, openpyxl, scipy, and statsmodels. Installation is covered in Session 1.1.
 
 ## Learning Objectives
 
@@ -37,31 +37,31 @@ By the end of this course, students will be able to:
 
 ### Module 1: Foundations of Python and Data Handling
 
-- Session 1: Introduction to Python and Antigravity IDE Setup
-- Session 2: Python Basics for Data Visualization
-- Session 3: Data Structures and Pandas Fundamentals
-- Session 4: Data Cleaning and Preparation
+- Session 1.1: Introduction to Python and Antigravity IDE Setup
+- Session 1.2: Python Basics for Data Visualization
+- Session 1.3: Data Structures and Pandas Fundamentals
+- Session 1.4: Data Cleaning and Preparation
 
 ### Module 2: Core Visualization with Matplotlib
 
-- Session 5: Introduction to Matplotlib and Basic Plots
-- Session 6: Customizing Visualizations (Colors, Labels, Legends)
-- Session 7: Multiple Plots and Subplots
-- Session 8: Business Charts (Bar, Line, and Pie Charts)
+- Session 2.1: Introduction to Matplotlib and Basic Plots
+- Session 2.2: Customizing Visualizations (Colors, Labels, Legends)
+- Session 2.3: Multiple Plots and Subplots
+- Session 2.4: Business Charts (Bar, Line, and Pie Charts)
 
 ### Module 3: Statistical Visualization with Seaborn
 
-- Session 9: Introduction to Seaborn and Statistical Plots
-- Session 10: Distribution and Relationship Visualizations
-- Session 11: Categorical Data Visualization
-- Session 12: Heatmaps and Correlation Analysis
+- Session 3.1: Introduction to Seaborn and Statistical Plots
+- Session 3.2: Distribution and Relationship Visualizations
+- Session 3.3: Categorical Data Visualization
+- Session 3.4: Heatmaps and Correlation Analysis
 
 ### Module 4: Interactive Visualization with Plotly
 
-- Session 13: Introduction to Plotly and Interactive Charts
-- Session 14: Advanced Interactive Visualizations
-- Session 15: Creating Dashboards and Business Reports
-- Session 16: Final Project - Comprehensive Business Data Analysis
+- Session 4.1: Introduction to Plotly and Interactive Charts
+- Session 4.2: Advanced Interactive Visualizations
+- Session 4.3: Creating Dashboards and Business Reports
+- Session 4.4: Final Project - Comprehensive Business Data Analysis
 
 ## References
 

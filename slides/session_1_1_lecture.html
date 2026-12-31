@@ -109,7 +109,7 @@ body:hover #nav.show,#nav:focus-within{opacity:1}
 <div class="body"><div class="row" style="grid-template-columns:1fr 1fr;align-items:center"><div><pre style="font-size:25px;padding:28px 30px"><span class="k">import</span> pandas <span class="k">as</span> pd
 <span class="k">import</span> matplotlib.pyplot <span class="k">as</span> plt
 
-sales = pd.read_csv(<span class="s">"sales_report.csv"</span>)
+sales = pd.read_csv(<span class="s">"data/sales_report.csv"</span>)
 total = sales.groupby(<span class="s">"Product"</span>)[<span class="s">"Revenue"</span>].sum()
 total.sort_values().plot.barh()
 plt.show()</pre><p style="margin-top:26px">You do not need to understand this code today. You will learn each part in the next few weeks.</p></div>

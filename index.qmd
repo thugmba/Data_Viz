@@ -5,7 +5,7 @@ format:
   html:
     embed-resources: true
     toc: true
-    number-sections: true
+    number-sections: false
     mermaid:
       theme: default
 jupyter: python3
@@ -53,7 +53,7 @@ The course provides hands-on training in visual data analysis for business intel
 
 ## How to Practice
 
-All exercises are done as Python scripts (`.py` files) in **Google Antigravity IDE**. You need to install Python and Antigravity IDE separately; Module 1, Section 1 explains each step.
+All exercises are done as Python scripts (`.py` files) in **Google Antigravity IDE**. You need to install Python and Antigravity IDE separately; Session 1.1 explains each step.
 
 1. Open your `DataViz_Course` folder in Antigravity IDE.
 2. Create a new `.py` file and type the example code.
@@ -64,17 +64,17 @@ Examples within a section build on each other. If you see an error such as `Name
 
 ## Data Files
 
-Save these files in the same folder as your Python script. They are used in Module 1, Section 3.
+Create a folder named `data` inside your `Module1` folder, and save these files there. They are used in Session 1.3. Run your script from the `Module1` folder so that Python can find `data/sales_report.csv`.
 
-- [sales_report.csv](sales_report.csv)
-- [Q4_Report.xlsx](Q4_Report.xlsx)
-- [Annual_Report.xlsx](Annual_Report.xlsx)
+- [sales_report.csv](data/sales_report.csv)
+- [Q4_Report.xlsx](data/Q4_Report.xlsx)
+- [Annual_Report.xlsx](data/Annual_Report.xlsx)
 
 # Module 1: Foundations of Python and Data Handling
 
 Before creating any chart, you need a working Python environment and clean, well-structured data.
 
-## Section 1: Introduction to Python and Antigravity IDE Setup
+## Session 1.1: Introduction to Python and Antigravity IDE Setup
 
 **Lecture slides:** [Open the Session 1.1 slide deck](slides/session_1_1_lecture.html){target="_blank"}
 
@@ -386,7 +386,7 @@ Your data visualization environment is ready!
 5. Why is a Python script more reproducible than manual work in Excel?
 
 
-## Section 2: Python Basics for Data Visualization
+## Session 1.2: Python Basics for Data Visualization
 
 ### Objective
 
@@ -887,7 +887,7 @@ Write a program that:
 5. Why should repeated calculations be written as a function?
 
 
-## Section 3: Data Structures and Pandas Fundamentals
+## Session 1.3: Data Structures and Pandas Fundamentals
 
 ### Objective
 
@@ -1168,10 +1168,10 @@ In practice, you'll rarely type data manually. Business data comes from:
 
 ```{python}
 # Basic CSV reading
-sales_data = pd.read_csv("sales_report.csv")
+sales_data = pd.read_csv("data/sales_report.csv")
 
 # With options
-sales_data = pd.read_csv("sales_report.csv",
+sales_data = pd.read_csv("data/sales_report.csv",
                          encoding="utf-8",      # Character encoding
                          thousands=",",          # Handle 1,000 format
                          parse_dates=["Date"])   # Convert date columns
@@ -1180,16 +1180,16 @@ sales_data = pd.read_csv("sales_report.csv",
 **Reading Excel Files:**
 
 ```{python}
-financial_data = pd.read_excel("Q4_Report.xlsx")
+financial_data = pd.read_excel("data/Q4_Report.xlsx")
 
 # Specific sheet
-financial_data = pd.read_excel("Annual_Report.xlsx", 
+financial_data = pd.read_excel("data/Annual_Report.xlsx", 
                                sheet_name="Q4 Sales")
 ```
 
 **Common Issues and Solutions:**
 
-- **File not found:** Use complete file path or put file in same folder as Python script
+- **File not found:** Check that the file is in the `data` folder, and that you run the script from the folder that contains `data`
 - **Encoding errors:** Try `encoding="latin-1"` or `encoding="ISO-8859-1"`
 - **Date not recognized:** Use `parse_dates=["Date_Column"]`
 
@@ -1477,7 +1477,7 @@ Your program should have clearly commented sections:
 5. What business question can `groupby()` answer?
 
 
-## Section 4: Data Cleaning and Preparation
+## Session 1.4: Data Cleaning and Preparation
 
 ### Objective
 
@@ -2190,7 +2190,7 @@ Add advanced features to your cleaning function:
 
 Matplotlib is the foundation of static charts in Python. This module moves from basic plots to complete business charts.
 
-## Section 1: Introduction to Matplotlib and Basic Plots
+## Session 2.1: Introduction to Matplotlib and Basic Plots
 
 ### Objective
 
@@ -2781,7 +2781,7 @@ Create one additional visualization of your choice using the provided data or yo
 5. Why should `plt.savefig()` be called before `plt.show()`?
 
 
-## Section 2: Customizing Visualizations (Colors, Labels, Legends)
+## Session 2.2: Customizing Visualizations (Colors, Labels, Legends)
 
 ### Objective
 
@@ -3613,7 +3613,7 @@ For each chart, verify:
 
 **Tips for Success:**
 
-- Review Section 2 examples before starting
+- Review Session 2.2 examples before starting
 - Test color combinations for readability
 - View saved images to verify quality
 - Get feedback on visual clarity
@@ -3629,7 +3629,7 @@ For each chart, verify:
 5. How does axis formatting help the reader?
 
 
-## Section 3: Multiple Plots and Subplots
+## Session 2.3: Multiple Plots and Subplots
 
 ### Objective
 
@@ -4334,7 +4334,7 @@ product_c_sales = [290, 310, 330, 360, 390, 420, 450, 480]
 5. When should you avoid subplots?
 
 
-## Section 4: Business Charts (Bar, Line, and Pie Charts)
+## Session 2.4: Business Charts (Bar, Line, and Pie Charts)
 
 ### Objective
 
@@ -4759,7 +4759,7 @@ For most situations, consider:
 → **Grouped Bar Chart**
 
 **Question: What is the relationship between two variables?**
-→ **Scatter Plot** (covered in Section 1)
+→ **Scatter Plot** (covered in Session 2.1)
 
 **Chart Selection Table:**
 
@@ -5059,7 +5059,7 @@ Before creating each chart, ask:
 
 Seaborn adds statistical graphics that reveal distributions, relationships, and differences between groups.
 
-## Section 1: Introduction to Seaborn and Statistical Plots
+## Session 3.1: Introduction to Seaborn and Statistical Plots
 
 ### Objective
 
@@ -5864,7 +5864,7 @@ When analyzing distributions, always assess:
 5. How can the number of bins affect the interpretation of a histogram?
 
 
-## Section 2: Distribution and Relationship Visualizations
+## Session 3.2: Distribution and Relationship Visualizations
 
 ### Objective
 
@@ -6735,7 +6735,7 @@ For each relationship analyzed, document:
 5. Does a strong relationship in a scatter plot prove causation?
 
 
-## Section 3: Categorical Data Visualization
+## Session 3.3: Categorical Data Visualization
 
 ### Objective
 
@@ -7073,7 +7073,7 @@ HR uses violin plots to:
 
 **The Statistical Workhorse:**
 
-We introduced box plots in Section 1, but they shine brightest when comparing distributions across categories.
+We introduced box plots in Session 3.1, but they shine brightest when comparing distributions across categories.
 
 **Enhanced Categorical Box Plots:**
 
@@ -7775,7 +7775,7 @@ Build a 2×3 grid (6 subplots) showing:
 5. What is the benefit of using FacetGrid?
 
 
-## Section 4: Heatmaps and Correlation Analysis
+## Session 3.4: Heatmaps and Correlation Analysis
 
 ### Objective
 
@@ -8866,7 +8866,7 @@ Build a figure with 4 subplots (2×2) showing:
 
 Plotly turns static charts into interactive tools that stakeholders can explore. The module ends with the final project.
 
-## Section 1: Introduction to Plotly and Interactive Charts
+## Session 4.1: Introduction to Plotly and Interactive Charts
 
 ### Objective
 
@@ -9871,7 +9871,7 @@ For each visualization, verify:
 5. When is a static image still the better choice?
 
 
-## Section 2: Advanced Interactive Visualizations
+## Session 4.2: Advanced Interactive Visualizations
 
 ### Objective
 
@@ -11060,7 +11060,7 @@ Build an advanced interactive dashboard combining multiple techniques:
 5. Why should 3D charts be used carefully?
 
 
-## Section 3: Creating Dashboards and Business Reports
+## Session 4.3: Creating Dashboards and Business Reports
 
 ### Objective
 
@@ -12210,7 +12210,7 @@ Build a single HTML file with tabbed interface allowing users to switch between:
 5. Why does responsive design matter?
 
 
-## Section 4: Final Project - Comprehensive Business Data Analysis
+## Session 4.4: Final Project - Comprehensive Business Data Analysis
 
 ### Objective
 
@@ -13236,7 +13236,7 @@ Upon completing this project, you will have demonstrated:
 
 ## Module 1: Foundations of Python and Data Handling
 
-### Section 1: Introduction to Python and Antigravity IDE Setup
+### Session 1.1: Introduction to Python and Antigravity IDE Setup
 
 1. **Why must Python be installed separately from Antigravity IDE?**
    Antigravity IDE is an editor: it helps you write, manage, and launch code. The Python interpreter is the program that actually executes the code, and it is not part of the IDE.
@@ -13253,7 +13253,7 @@ Upon completing this project, you will have demonstrated:
 5. **Why is a Python script more reproducible than manual work in Excel?**
    Every step of the analysis is written in code, so another person can read it, run it again, and obtain the same result.
 
-### Section 2: Python Basics for Data Visualization
+### Session 1.2: Python Basics for Data Visualization
 
 1. **What are the four essential data types in Python?**
    Strings (text), integers (whole numbers), floats (decimal numbers), and booleans (`True` or `False`).
@@ -13270,7 +13270,7 @@ Upon completing this project, you will have demonstrated:
 5. **Why should repeated calculations be written as a function?**
    A function is written once and reused many times, which reduces errors and makes the calculation easy to update in one place.
 
-### Section 3: Data Structures and Pandas Fundamentals
+### Session 1.3: Data Structures and Pandas Fundamentals
 
 1. **What is a pandas DataFrame?**
    It is a two-dimensional table with labeled rows and columns, similar to an Excel worksheet.
@@ -13287,7 +13287,7 @@ Upon completing this project, you will have demonstrated:
 5. **What business question can `groupby()` answer?**
    It compares groups, for example the total revenue of each product category or the average sales of each region.
 
-### Section 4: Data Cleaning and Preparation
+### Session 1.4: Data Cleaning and Preparation
 
 1. **Why is data cleaning important before creating a chart?**
    A chart shows whatever is in the data. Errors, duplicates, and missing values can produce a misleading picture and lead to poor decisions.
@@ -13306,7 +13306,7 @@ Upon completing this project, you will have demonstrated:
 
 ## Module 2: Core Visualization with Matplotlib
 
-### Section 1: Introduction to Matplotlib and Basic Plots
+### Session 2.1: Introduction to Matplotlib and Basic Plots
 
 1. **What is the difference between a Figure and an Axes in Matplotlib?**
    The Figure is the whole canvas. An Axes is one plotting area inside the Figure, with its own x-axis, y-axis, and title.
@@ -13323,7 +13323,7 @@ Upon completing this project, you will have demonstrated:
 5. **Why should `plt.savefig()` be called before `plt.show()`?**
    After the chart window is closed, the current figure may be empty, so saving afterwards can produce a blank image.
 
-### Section 2: Customizing Visualizations (Colors, Labels, Legends)
+### Session 2.2: Customizing Visualizations (Colors, Labels, Legends)
 
 1. **Why are default chart settings often not enough for a business report?**
    Defaults do not reflect the brand, the audience, or the message. Clear titles, labels, and colors make the chart easier to understand.
@@ -13340,7 +13340,7 @@ Upon completing this project, you will have demonstrated:
 5. **How does axis formatting help the reader?**
    Formats such as $1.5M or 15% show units clearly and remove the need to count zeros.
 
-### Section 3: Multiple Plots and Subplots
+### Session 2.3: Multiple Plots and Subplots
 
 1. **What does `plt.subplots(2, 3)` create?**
    It creates one Figure with six Axes arranged in two rows and three columns.
@@ -13357,7 +13357,7 @@ Upon completing this project, you will have demonstrated:
 5. **When should you avoid subplots?**
    When the charts are unrelated, when one chart is enough, or when so many panels are needed that each becomes too small to read.
 
-### Section 4: Business Charts (Bar, Line, and Pie Charts)
+### Session 2.4: Business Charts (Bar, Line, and Pie Charts)
 
 1. **Why are bar charts effective for comparing categories?**
    People judge length along a common baseline accurately, so differences between bars are easy to see.
@@ -13376,7 +13376,7 @@ Upon completing this project, you will have demonstrated:
 
 ## Module 3: Statistical Visualization with Seaborn
 
-### Section 1: Introduction to Seaborn and Statistical Plots
+### Session 3.1: Introduction to Seaborn and Statistical Plots
 
 1. **How is Seaborn related to Matplotlib?**
    Seaborn is built on Matplotlib. It creates statistical charts with less code, and the result can still be customized with Matplotlib.
@@ -13393,7 +13393,7 @@ Upon completing this project, you will have demonstrated:
 5. **How can the number of bins affect the interpretation of a histogram?**
    Too few bins hide important patterns, while too many bins create noise. Several values should be tested.
 
-### Section 2: Distribution and Relationship Visualizations
+### Session 3.2: Distribution and Relationship Visualizations
 
 1. **What does the shaded area around a `regplot()` line represent?**
    It is the confidence interval (95% by default) of the regression line, which shows the uncertainty of the estimate.
@@ -13410,7 +13410,7 @@ Upon completing this project, you will have demonstrated:
 5. **Does a strong relationship in a scatter plot prove causation?**
    No. A third variable, reverse causation, or chance may explain the pattern. Causation needs a suitable research design.
 
-### Section 3: Categorical Data Visualization
+### Session 3.3: Categorical Data Visualization
 
 1. **What is the difference between `countplot()` and `barplot()` in Seaborn?**
    `countplot()` shows the number of observations in each category. `barplot()` shows a summary of a numerical variable, the mean by default.
@@ -13427,7 +13427,7 @@ Upon completing this project, you will have demonstrated:
 5. **What is the benefit of using FacetGrid?**
    It repeats the same chart for each subgroup, which makes it easy to compare patterns across several dimensions.
 
-### Section 4: Heatmaps and Correlation Analysis
+### Session 3.4: Heatmaps and Correlation Analysis
 
 1. **What is the range of the correlation coefficient, and what does its sign mean?**
    It ranges from -1 to +1. A positive sign means the variables increase together, and a negative sign means one decreases as the other increases.
@@ -13446,7 +13446,7 @@ Upon completing this project, you will have demonstrated:
 
 ## Module 4: Interactive Visualization with Plotly
 
-### Section 1: Introduction to Plotly and Interactive Charts
+### Session 4.1: Introduction to Plotly and Interactive Charts
 
 1. **What is the main advantage of an interactive chart over a static chart?**
    Readers can hover, zoom, and filter to answer their own questions without asking for a new chart.
@@ -13463,7 +13463,7 @@ Upon completing this project, you will have demonstrated:
 5. **When is a static image still the better choice?**
    For printed reports, documents, and slides where the reader cannot interact with the chart.
 
-### Section 2: Advanced Interactive Visualizations
+### Session 4.2: Advanced Interactive Visualizations
 
 1. **What is a trace in Plotly?**
    A trace is one data series with its chart type, such as a line or a set of bars. A figure can contain several traces.
@@ -13480,7 +13480,7 @@ Upon completing this project, you will have demonstrated:
 5. **Why should 3D charts be used carefully?**
    Perspective and overlap make values hard to compare. A 2D chart is usually clearer unless the third dimension is necessary.
 
-### Section 3: Creating Dashboards and Business Reports
+### Session 4.3: Creating Dashboards and Business Reports
 
 1. **What is the 5-second rule in dashboard design?**
    A viewer should understand the main message of the dashboard within about five seconds.
@@ -13497,7 +13497,7 @@ Upon completing this project, you will have demonstrated:
 5. **Why does responsive design matter?**
    Stakeholders use different devices, so the dashboard should remain readable on laptops, tablets, and phones.
 
-### Section 4: Final Project - Comprehensive Business Data Analysis
+### Session 4.4: Final Project - Comprehensive Business Data Analysis
 
 1. **Why should a project start with a business question?**
    The question determines which data, methods, and charts are needed, and it keeps the analysis focused on a decision.

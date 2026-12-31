@@ -1,4 +1,5 @@
-# Renders index.qmd with Quarto and publishes the course page to GitHub Pages.
+# Renders the .qmd pages with Quarto and publishes them to GitHub Pages.
+# The same file is used in every course repository.
 # One-time setup: repository Settings > Pages > Source: "GitHub Actions"
 name: Publish course page
 
@@ -6,11 +7,10 @@ on:
   push:
     branches: [main]
     paths:
-      - index.qmd
+      - "*.qmd"
+      - "data/**"
       - "slides/**"
       - requirements.txt
-      - "*.csv"
-      - "*.xlsx"
       - .github/workflows/publish.yml
   workflow_dispatch:   # adds a "Run workflow" button in the Actions tab
 
@@ -42,13 +42,20 @@ jobs:
           version: 1.9.37
 
       # Stops here if any code example fails, so the old page stays online
-      - run: quarto render index.qmd --no-execute-daemon
-
-      # Publish only the page, the slides, and the data files that students download
-      - run: |
+      - name: Render pages
+        run: |
           mkdir _site
-          cp index.html sales_report.csv Q4_Report.xlsx Annual_Report.xlsx _site/
-          cp -r slides _site/
+          for page in *.qmd; do
+            quarto render "$page" --no-execute-daemon
+            cp "${page%.qmd}.html" _site/
+          done
+
+      # Files that students open or download from the page
+      - name: Add data and slides
+        run: |
+          for folder in data slides; do
+            if [ -d "$folder" ]; then cp -r "$folder" _site/; fi
+          done
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
