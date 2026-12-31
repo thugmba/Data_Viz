@@ -1,6 +1,10 @@
 ---
 title: "Data Visualization Analysis"
 subtitle: "Transforming Data into Business Insights"
+date: last-modified
+date-format: "MMMM D, YYYY"
+language:
+  title-block-published: "Last updated"
 format:
   html:
     embed-resources: true
