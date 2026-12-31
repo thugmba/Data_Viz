@@ -20,3 +20,6 @@ __pycache__/
 # Earlier syllabi (kept on this computer only)
 /syllabus/1142_data_viz_syllabus.pdf
 /syllabus/Syllalbus_Data_Visualization_Analysis_Python.docx
+
+# Official syllabus printouts (kept on this computer only)
+/syllabus/*.pdf
