@@ -33,6 +33,16 @@ By the end of this course, students will be able to:
 - **Create** interactive charts and dashboards that allow stakeholders to examine key business metrics.
 - **Evaluate** visual evidence and communicate data-driven recommendations through professional reports and presentations.
 
+## Class Format
+
+The course has 16 sessions. Each session is **3 hours** and includes:
+
+- **Lecture and demonstration**: The instructor explains the main ideas with everyday examples and runs the example code step by step.
+- **Hands-on practice**: Students run and change the code, and then complete a short business task on their own laptops.
+- **Review**: Students answer short questions to check their understanding.
+
+The course is taught for students who use English as a second language. Class materials use simple English, and new technical words are explained when they first appear.
+
 ## Course Modules and Sessions
 
 ### Module 1: Foundations of Python and Data Handling
